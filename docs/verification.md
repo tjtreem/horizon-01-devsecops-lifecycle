@@ -73,7 +73,26 @@ Native application feasibility established. Containerized execution will be veri
 
 ## 3. Implementation Verification
 
-Results will be recorded as capabilities are implemented and tested.
+### Chirpy Functional Baseline
+
+**Verification date:** December 20, 2026
+**Status:** Passed
+
+| Operation | Expected HTTP Status | Actual | Result |
+|---|---|---|---|
+| Application health | 200 | 200 | Pass |
+| User registration | 201 | 201 | Pass |
+| User authentication | 200 | 200 | Pass |
+| Authenticated chirp creation | 201 | 201 | Pass |
+| Chirp retrieval | 200 | 200 | Pass |
+
+Manual verification performed using curl and jq.
+
+The retrieved chirp matched the created record, confirming
+successful authenticated database writes and subsequent reads.
+
+The representative application workflow is operational.
+Exhaustive application testing is outside the project scope.
 
 ## 4. Operational Verification
 
