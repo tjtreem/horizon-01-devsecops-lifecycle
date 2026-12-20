@@ -1,0 +1,6 @@
+.env
+Chirpy
+out
+*.exe
+*.test
+*.out
