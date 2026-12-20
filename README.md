@@ -2,28 +2,27 @@
 
 ## Project Overview
 
-Horizon 01 is an end-to-end DevSecOps engineering project demonstrating the complete software delivery and operational lifecycle using established industry technologies and engineering practices.
+Horizon 01 demonstrates the complete DevSecOps lifecycle using an existing Go REST API and established industry technologies.
 
-The project utilizes an existing Go REST API to demonstrate automated integration, testing, secure artifact creation, controlled deployment, observability, operational maintenance, failure recovery and continuous improvement.
+The project covers automated software integration, testing, security, artifact creation, deployment, observability, maintenance and failure recovery.
 
 ## Engineering Objectives
 
-- Implement an automated CI/CD pipeline.
-- Integrate security throughout the software delivery lifecycle.
+- Implement an automated CI/CD pipeline with integrated security.
 - Build immutable, verifiable container artifacts.
 - Automate staging deployments and explicitly authorize production releases.
 - Implement declarative, pull-based deployment automation.
-- Demonstrate automated failure detection and application rollback.
-- Establish operational monitoring, structured logging and alerting.
-- Implement database backup and recovery procedures.
+- Demonstrate automated failure detection and rollback.
+- Establish monitoring, structured logging and alerting.
+- Demonstrate database backup and recovery.
 - Measure software delivery performance and service reliability.
-- Document architectural decisions, operational limitations and engineering outcomes.
+- Demonstrate operational maintenance and continuous improvement.
 
 ## Guiding Principles
 
 **Small scope. Complete lifecycle. Public deliverable. Genuine understanding. Industry alignment.**
 
-Architectural decisions prioritize simplicity, maintainability, security, reliability and proportionate complexity. Established technologies are preferred over custom implementations wherever they adequately satisfy project requirements.
+Established technologies are preferred over custom implementations. Engineering complexity and documentation remain proportional to project requirements.
 
 ## Technology Stack
 
@@ -46,57 +45,35 @@ Technology selections remain subject to feasibility verification.
 
 ## Industry Alignment
 
-The project is informed by established industry standards, frameworks and engineering guidance, including:
+The project is informed by NIST SSDF, NIST SP 800-204D, OWASP, SLSA, OpenGitOps, DORA, Google SRE practices and applicable CIS Benchmarks.
 
-- NIST Secure Software Development Framework (SSDF)
-- NIST SP 800-204D
-- OWASP SAMM and DevSecOps guidance
-- Supply-chain Levels for Software Artifacts (SLSA)
-- OpenGitOps principles
-- DORA software delivery performance metrics
-- Google Site Reliability Engineering practices
-- Applicable CIS Benchmarks
-
-These references inform architectural decisions and implementation requirements. The project does not claim formal certification or compliance.
+These references guide engineering decisions without implying formal compliance or certification.
 
 ## Project Documentation
 
 | Document | Description |
 |---|---|
-| [Requirements](docs/requirements.md) | Functional and non-functional requirements |
-| [Architecture](docs/architecture.md) | System architecture and component responsibilities |
-| [Architecture Decisions](docs/architecture-decisions.md) | Architectural decision records |
-| [Industry Alignment Review](docs/industry-alignment-review.md) | Assessment against established industry practices |
-| [Architectural Addendum](docs/architectural-addendum-001.md) | Refinements resulting from architectural review |
-| [Threat Model](docs/threat-model.md) | Security threats, trust boundaries and controls |
-| [Feasibility Report](docs/feasibility-report.md) | Technology and resource feasibility verification |
-| [Acceptance Criteria](docs/acceptance-criteria.md) | Measurable implementation requirements |
-| [Risk Register](docs/risk-register.md) | Identified risks, mitigations and limitations |
+| [Architecture](docs/architecture.md) | Requirements, design and architectural decisions |
+| [Verification](docs/verification.md) | Feasibility findings and test results |
+| [Operations](docs/operations.md) | Deployment, monitoring, maintenance and recovery |
 
 ## Project Status
 
-**Current phase: Stage 1 — Architecture and Planning**
-
-- [x] Foundational requirements
-- [x] Technology selection
-- [x] Industry alignment review
-- [x] Architectural refinements
-- [ ] Foundational documentation
-- [ ] Technology feasibility verification
-- [ ] Final architecture and acceptance criteria
-- [ ] Implementation and verification
-- [ ] Operational demonstration
-- [ ] Project completion
+- [ ] Stage 1 — Architecture and feasibility
+- [ ] Stage 2 — Implementation and verification
+- [ ] Operational demonstration and publication
 
 ## Scope and Limitations
 
-The project operates within a local, single-host environment containing logically isolated staging and simulated production environments.
+The project operates locally on a single host with logically isolated staging and simulated production environments.
 
-It demonstrates foundational professional engineering practices without claiming enterprise-scale availability, scalability or disaster resilience.
+It demonstrates professional engineering practices without claiming enterprise-scale availability, scalability or disaster resilience.
 
 ## Application Attribution and Licensing
 
-Application source attribution, redistribution permissions and project licensing will be documented before application source code is incorporated into this repository.
+Chirpy was authored by Timothy Treem as part of the Boot.dev backend development curriculum, with assistance from its instructional AI.
+
+Applicable third-party licenses and notices will be preserved. Project licensing will be established before application distribution.
 
 ## Author
 
