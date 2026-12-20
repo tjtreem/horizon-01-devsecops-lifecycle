@@ -608,3 +608,157 @@ No technology feasibility conclusions are asserted at this stage.
 ---
 
 **Guiding principles:** Small scope. Complete lifecycle. Public deliverable. Genuine understanding. Industry alignment.
+
+## Feasibility Assessment Results
+
+### FV-001 — Host and WSL2 Execution Environment
+
+**Assessment date:** December 20, 2026
+**Status:** Conditionally Feasible
+**Verification method:** Read-only environment inspection, resource sampling, service diagnostics and outbound HTTPS connectivity checks.
+
+#### Verified Environment
+
+| Component | Observed Result |
+|---|---|
+| Linux distribution | Ubuntu 24.04.2 LTS |
+| Linux kernel | 6.6.87.2-microsoft-standard-WSL2 |
+| Architecture | x86_64 |
+| Processor | AMD Ryzen 5 5500U |
+| CPU topology | 6 cores, 12 logical processors |
+| Virtualization | Microsoft hypervisor, AMD-V |
+| WSL version | 2 |
+| Docker Engine | 29.10.2 |
+| Docker Desktop | 4.103.0 |
+| Docker API | 1.57 |
+| Docker Compose | v5.8.1 |
+| systemd | 255.4-1ubuntu8.18 |
+| systemd initialization | PID 1 |
+| systemd configuration | Explicitly enabled |
+
+#### Resource Baseline
+
+| Resource | Observed Result |
+|---|---|
+| Windows visible physical memory | 5.84 GiB |
+| Windows available physical memory | Approximately 754 MiB |
+| WSL2 total memory | 2.8 GiB |
+| WSL2 available memory | 1.3 GiB |
+| WSL2 swap capacity | 1.0 GiB |
+| WSL2 swap utilization | Approximately 294–297 MiB |
+| Windows C: drive capacity | 237 GiB |
+| Windows C: drive available storage | 79 GiB |
+| WSL2 virtual filesystem capacity | 1,007 GiB |
+| WSL2 virtual filesystem available storage | 942 GiB |
+| Observed CPU idle | 98–99% |
+| Observed I/O wait | 0% |
+| Observed interval swap activity | None |
+
+Virtual filesystem capacity must not be interpreted as available physical storage. Windows and WSL2 memory measurements are not additive.
+
+Resource measurements represent point-in-time observations and do not establish peak or sustained workload capacity.
+
+#### Existing Container Workloads
+
+| Workload | State | Reported Memory | CPU |
+|---|---|---:|---:|
+| floci-feasibility | Running, healthy | 42.73 MiB | 7.30% |
+| agc-postgres | Running | 13.14 MiB | 0.19% |
+
+Docker reported 24 existing containers, of which two were running. Combined reported memory consumption of active containers was 55.87 MiB.
+
+Docker storage measurements:
+
+- Images: 6.257 GB.
+- Containers: 4.17 MB.
+- Local volumes: 1.963 GB.
+- Build cache: 1.526 GB.
+
+Existing workloads and stored resources were preserved without modification.
+
+#### Service Management Finding
+
+The systemd operational state was reported as degraded.
+
+Diagnostic inspection identified one failed unit, `postfix@-.service`, caused by the absence of `/etc/postfix/main.cf`.
+
+Postfix is not a direct dependency of the proposed architecture. No corrective action was performed. Independent verification of systemd service execution, timer scheduling and recovery remains assigned to FV-009.
+
+#### External Connectivity
+
+| Endpoint | Observed Response | Disposition |
+|---|---|---|
+| https://github.com | HTTP/2 200 | Connectivity verified |
+| https://registry-1.docker.io/v2/ | HTTP/2 401 | Connectivity verified; authentication required |
+
+These observations establish outbound HTTPS connectivity but do not establish authenticated access or artifact lifecycle capabilities.
+
+#### Verification Evidence
+
+Commands executed:
+
+```bash
+cat /etc/os-release
+uname -r
+lscpu
+free -h
+df -h /
+docker context show
+docker version
+docker compose version
+docker ps -a
+docker stats --no-stream
+docker system df
+df -h /mnt/c
+vmstat 1 5
+powershell.exe -NoProfile -Command 'Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory'
+ps -p 1 -o comm=
+systemctl --version
+systemctl is-system-running
+systemctl --failed
+systemctl status postfix@-.service --no-pager
+journalctl -u postfix@-.service -n 30 --no-pager
+wsl.exe --list --verbose
+cat /etc/wsl.conf
+curl -I --max-time 15 https://github.com
+curl -I --max-time 15 https://registry-1.docker.io/v2/
+```
+
+#### Limitations and Conditions
+
+- Physical host memory remains the primary anticipated resource constraint.
+- Integrated staging, production and observability workload capacity remains unverified.
+- Resource limits, telemetry retention and workload scheduling must be established through measurement.
+- Computationally expensive CI/CD activities should execute on GitHub-hosted runners wherever practical.
+- WSL2 service availability across shutdown and restart remains subject to FV-009.
+- Integrated resource capacity remains subject to FV-028.
+- Authenticated external service operations remain subject to their respective feasibility assessments.
+
+#### Architectural Impact
+
+No architectural revisions are required based on the observed evidence.
+
+Existing resource capacity and storage risks remain open pending integrated verification.
+
+**Final disposition:** Conditionally feasible. Proceed with subsequent feasibility assessments.
+
+### FV-002 — Application Licensing and Redistribution
+
+Assessment date: December 20, 2026
+
+Status: Conditionally Feasible
+
+Chirpy was independently authored by the project owner
+using instructional requirements and assistance from Boot.dev.
+
+All nine identified Go modules use permissive primary
+licenses (MIT or BSD-3-Clause).
+
+Boot.dev will be acknowledged in the project documentation.
+Applicable third-party notices will be preserved.
+
+No licensing blocker has been identified. Remaining
+distribution-specific obligations will be addressed
+before publication of the application artifacts.
+
+Architectural impact: None.
