@@ -94,6 +94,28 @@ successful authenticated database writes and subsequent reads.
 The representative application workflow is operational.
 Exhaustive application testing is outside the project scope.
 
+### Containerized Deployment Verification
+
+**Verification date:** December 21, 2026
+**Status:** Passed
+
+- Multi-stage Chirpy and Goose migration images built successfully.
+- Docker Compose configuration validated.
+- Runtime credentials externalized and excluded from Git.
+- PostgreSQL deployed with persistent storage and no published host port.
+- PostgreSQL health check passed.
+- All five database migrations applied successfully using Goose v3.24.3.
+
+| Operation | Expected | Actual | Result |
+|---|---|---|---|
+| Application health | 200 | 200 | Pass |
+| User registration | 201 | 201 | Pass |
+| User authentication | 200 | 200 | Pass |
+
+Initial containerized deployment is operational.
+Database connectivity and application authentication verified.
+Image hardening and automated deployment sequencing remain pending.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
