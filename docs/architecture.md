@@ -144,6 +144,26 @@ Secrets remain outside source control, container images and logs. Missing or inv
 
 Deployment automation verifies artifact digest, signature, provenance and authorized identity before execution.
 
+### Automated Secret Detection
+
+Gitleaks provides mandatory automated secret detection
+within the continuous integration workflow.
+
+Secret detection executes immediately after repository
+checkout, before Go setup, compilation and testing.
+
+The checkout retrieves full Git history to support
+historical secret detection.
+
+Detected secrets fail the workflow immediately.
+Diagnostic output redacts detected secret values.
+
+False-positive exceptions require investigation and
+documented justification.
+
+Confirmed exposed credentials must be revoked or rotated.
+Removing credentials from source code alone is insufficient.
+
 ## 5. Operations
 
 ### Observability
