@@ -191,6 +191,35 @@ reassessment without source code changes.
 Confirmed findings require investigation, remediation
 and verification before release.
 
+### Automated Static Code Analysis
+
+SonarQube Cloud provides automated static code analysis
+and quality gate enforcement within the existing
+continuous integration workflow.
+
+Analysis executes after successful compilation and
+automated testing.
+
+The standard Sonar way quality gate is adopted.
+Quality gate failures, analysis failures and unavailable
+quality gate results block the workflow.
+
+New-code quality criteria are applied without requiring
+unnecessary remediation of the existing application.
+Baseline security findings remain subject to review.
+
+Go test coverage is generated during the existing
+test step and supplied to the analysis.
+
+Analysis configuration is version-controlled through
+sonar-project.properties.
+
+Authentication uses the SONAR_TOKEN repository secret.
+Credentials must not appear in source code,
+configuration files or execution logs.
+
+The scanning action is pinned to a verified commit SHA.
+
 ## 5. Operations
 
 ### Observability
