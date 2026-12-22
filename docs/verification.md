@@ -244,6 +244,33 @@ The scanner's local failure behavior was verified.
 Hosted workflow failure propagation and detailed finding
 diagnostics were not independently exercised.
 
+### Go Toolchain Maintenance
+
+Date: December 22, 2026
+
+The Go toolchain was upgraded to 1.27.5 to maintain
+toolchain support and enable current vulnerability scanning.
+
+- Local toolchain upgraded from 1.27.4.
+- Application and container builders upgraded from 1.24.5.
+- Official toolchain download checksum verified.
+- Previous local installation retained for rollback.
+- Application dependency versions unchanged.
+- Native compilation and fresh automated tests passed.
+- Chirpy image rebuilt successfully in 298.8 seconds.
+- Goose image rebuilt successfully in 310.0 seconds.
+- All five existing database migrations verified.
+- Chirpy health endpoint verification passed.
+
+A WSL catastrophic failure interrupted the initial Goose
+build. WSL and Docker Desktop were restarted, project state
+was verified, and the build was successfully repeated.
+
+The underlying infrastructure failure remains unconfirmed.
+No source changes or completed Chirpy build were lost.
+
+Hosted CI verification remains pending.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
