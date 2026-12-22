@@ -116,6 +116,21 @@ Initial containerized deployment is operational.
 Database connectivity and application authentication verified.
 Image hardening and automated deployment sequencing remain pending.
 
+### Chirpy Runtime Security Verification
+
+**Verification date:** December 22, 2026
+**Status:** Passed
+
+- Dedicated non-root runtime user and group configured.
+- Actual application process UID and GID verified as 10001.
+- Application executable and directories are not writable
+  by the runtime identity.
+- Application health and static content returned HTTP 200.
+- Application container replaced without recreating PostgreSQL.
+
+Non-root execution and application file permission
+restrictions verified successfully.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
