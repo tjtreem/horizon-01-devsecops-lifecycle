@@ -323,6 +323,45 @@ Hosted CI failure propagation was not directly tested.
 The temporary module was removed. No vulnerable
 dependencies were introduced into Horizon 01.
 
+### Static Code Analysis and Quality Gate Verification
+
+SonarQube Cloud analysis was integrated into the existing
+CI workflow using the verified v8.5.1 scanner action.
+
+GitHub Actions run #12 successfully completed analysis
+and passed the standard Sonar way quality gate.
+
+The Go coverage report was generated and imported successfully.
+
+Overall code baseline:
+
+- Security: C (1 medium-impact issue).
+- Reliability: E (1 blocker and 3 medium-impact issues).
+- Maintainability: A (0 issues).
+- Coverage: 4.6%.
+- Duplication: 4.8%.
+
+All five findings were reviewed:
+
+- Goose dependency reproducibility: retain the pinned
+  installation and document the reproducibility limitation.
+- Unconditional SQL deletion: intentional development
+  functionality. Source inspection confirmed the platform
+  safeguard. Runtime verification returned HTTP 403 Forbidden
+  when the reset endpoint was invoked in production mode.
+- Missing HTML DOCTYPE, language attribute and title:
+  remediation deferred as outside the current project scope.
+
+The PL/SQL analyzer reported a missing data dictionary.
+The application uses PostgreSQL; no Oracle-specific
+configuration was introduced.
+
+All findings remain visible in SonarQube Cloud.
+No findings were suppressed or quality criteria weakened.
+
+Successful quality gate evaluation was verified.
+Failure-path enforcement has not yet been exercised.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
