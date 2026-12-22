@@ -164,6 +164,33 @@ documented justification.
 Confirmed exposed credentials must be revoked or rotated.
 Removing credentials from source code alone is insufficient.
 
+### Automated Dependency Vulnerability Detection
+
+Govulncheck provides mandatory Go vulnerability detection
+within the continuous integration workflow.
+
+Vulnerability scanning executes after Go environment setup,
+before compilation and automated testing.
+
+Reachable vulnerabilities block the workflow.
+Non-reachable dependency vulnerabilities are reported
+for investigation and remediation.
+
+Scanner execution failures block the workflow.
+
+The scanner version is pinned and installation uses Go
+module checksum verification.
+
+Each execution retrieves current vulnerability intelligence
+from the official Go vulnerability database.
+
+Continuous integration executes daily in addition to
+existing event-driven triggers, enabling vulnerability
+reassessment without source code changes.
+
+Confirmed findings require investigation, remediation
+and verification before release.
+
 ## 5. Operations
 
 ### Observability
