@@ -131,6 +131,30 @@ Image hardening and automated deployment sequencing remain pending.
 Non-root execution and application file permission
 restrictions verified successfully.
 
+### Goose Runtime Security Verification
+
+**Verification date:** December 22, 2026
+**Status:** Passed
+
+- Dedicated non-root runtime user and group configured.
+- Execution UID and GID verified as 10002.
+- Executable, migration directory and representative SQL
+  migration file verified as non-writable.
+- Database connectivity and migration status verified.
+- All five existing migrations reported as applied.
+
+**Build incident:**
+
+The initial image build failed during registry metadata
+retrieval due to a credential retrieval error.
+
+An unchanged build retry succeeded. No configuration
+changes were required. The underlying root cause remains
+unconfirmed.
+
+Non-root execution and migration file permission
+restrictions verified successfully.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
