@@ -85,6 +85,26 @@ Failed desired releases must not be retried automatically without a revised desi
 
 If no healthy release exists, or rollback fails, the deployment must fail safely and report the condition.
 
+### Initial Continuous Integration
+
+GitHub Actions executes application verification on pushes
+to main, pull requests targeting main and manual dispatch.
+
+The initial workflow uses a GitHub-hosted Ubuntu 24.04
+runner with the Go version defined in app/go.mod.
+
+Workflow token permissions are restricted to read-only
+repository access.
+
+Application compilation and existing automated tests execute
+sequentially. Failure of either step fails the workflow.
+
+Required CI status checks will be configured after successful
+workflow implementation and verification.
+
+Container builds, automated security gates and artifact
+publication will be introduced incrementally.
+
 ## 4. Security
 
 Security controls are integrated throughout the delivery lifecycle.
