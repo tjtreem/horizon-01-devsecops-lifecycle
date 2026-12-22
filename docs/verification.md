@@ -299,6 +299,30 @@ have not yet been independently verified.
 Dependency remediation was deferred to a separate
 preventive maintenance task.
 
+### Controlled Dependency Vulnerability Verification
+
+Govulncheck v1.11.0 was tested against an isolated
+temporary Go module using golang.org/x/text v0.3.7.
+
+The initial test called language.Parse and reported
+one package-level and two module-level vulnerabilities,
+with no reachable vulnerabilities. Exit code: 0.
+
+The second test replaced the function call with
+language.ParseAcceptLanguage. Govulncheck identified
+GO-2022-1059 as reachable and reported the corresponding
+call trace. Exit code: 3.
+
+Both results support the established vulnerability
+detection policy: report non-reachable findings and
+block reachable vulnerabilities.
+
+Scanner exit behavior was verified locally.
+Hosted CI failure propagation was not directly tested.
+
+The temporary module was removed. No vulnerable
+dependencies were introduced into Horizon 01.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
