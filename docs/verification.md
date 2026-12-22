@@ -155,6 +155,38 @@ unconfirmed.
 Non-root execution and migration file permission
 restrictions verified successfully.
 
+### Container Runtime Security Controls
+
+**Verification date:** December 22, 2026
+**Status:** Passed
+
+Additional security controls configured for Chirpy and Goose:
+
+- All Linux capabilities dropped.
+- New privilege acquisition prevented.
+- Root filesystem mounted read-only.
+
+Kernel-level verification confirmed:
+
+- All five capability masks contained zero values.
+- NoNewPrivs was set to 1.
+- Root filesystem mount options indicated read-only access.
+
+Chirpy verification was performed against the running
+application process. Goose security verification was
+performed using temporary containers with the migration
+service configuration.
+
+Functional verification:
+
+- Chirpy health and static content returned HTTP 200.
+- Goose successfully connected to PostgreSQL and reported
+  all five existing migrations as applied.
+- PostgreSQL configuration remained unchanged.
+
+All configured runtime security controls were verified
+without compromising the tested workload functionality.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
