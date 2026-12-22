@@ -269,7 +269,35 @@ was verified, and the build was successfully repeated.
 The underlying infrastructure failure remains unconfirmed.
 No source changes or completed Chirpy build were lost.
 
-Hosted CI verification remains pending.
+Hosted CI run 51115074616 passed at commit 2875648,
+confirming Go 1.27.5, successful compilation and
+automated tests.
+
+### Automated Dependency Vulnerability Detection
+
+Date: December 22, 2026
+
+Govulncheck v1.11.0 was installed and verified with
+Go 1.27.5 and the official Go vulnerability database.
+
+Local and hosted CI scans reported:
+- 0 reachable vulnerabilities.
+- 0 affected imported packages.
+- 19 non-reachable module vulnerabilities, all in
+  golang.org/x/crypto v0.41.0.
+
+The non-reachable findings were reported without
+blocking compilation or automated tests.
+
+Hosted GitHub Actions run 51121777816 passed at
+commit 6401dba.
+
+Daily reassessment is configured for 06:17 UTC.
+Scheduled execution and hosted blocking behavior
+have not yet been independently verified.
+
+Dependency remediation was deferred to a separate
+preventive maintenance task.
 
 ## 4. Operational Verification
 
