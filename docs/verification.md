@@ -211,6 +211,39 @@ and existing automated tests on GitHub-hosted infrastructure.
 Container builds, security gates and artifact publication
 remain outside this initial workflow's scope.
 
+### Automated Secret Detection Verification
+
+Verified December 22, 2026.
+
+- Gitleaks v8.30.1 installed with SHA-256 integrity verification.
+- GitHub Actions scanned 17 commits and approximately 288.75 KB
+  of Git history in 212 ms.
+- No secrets were detected.
+- Subsequent compilation and automated tests passed.
+- Total workflow duration: 19 seconds.
+- Build and test job duration: 16 seconds.
+
+Controlled failure testing used an isolated local Git repository
+and fabricated credentials.
+
+Two initial test fixtures failed to trigger detection.
+Investigation established that the first matched an explicit
+allowlist and the second contained characters outside the
+AWS detection rule.
+
+A corrected fixture successfully triggered historical secret
+detection after its removal from the current source.
+
+- Three commits containing additions scanned.
+- One historical secret detected.
+- Scanner exit code: 1.
+- No credential value exposed in diagnostic output.
+- No changes to Horizon-01 source or Git history.
+
+The scanner's local failure behavior was verified.
+Hosted workflow failure propagation and detailed finding
+diagnostics were not independently exercised.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
