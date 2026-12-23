@@ -362,6 +362,27 @@ No findings were suppressed or quality criteria weakened.
 Successful quality gate evaluation was verified.
 Failure-path enforcement has not yet been exercised.
 
+### Container Image Vulnerability Scanning
+
+Initial verification — December 23, 2026
+
+- Git commit: 7494bbe
+- GitHub Actions run: 51340319328
+- Workflow duration: 3 minutes, 43 seconds.
+- Existing CI checks and both container image builds passed.
+- Both lower-severity vulnerability reports completed.
+- Chirpy's blocking scan identified:
+  - Debian packages: 1 critical and 11 high findings.
+  - Go dependencies: 10 high findings.
+- Trivy returned exit code 1, failing the workflow.
+- The subsequent Goose blocking scan was skipped.
+
+The security gate correctly prevented the workflow from
+advancing. The container images built successfully, but
+Chirpy did not satisfy the vulnerability acceptance policy.
+
+Remediation and subsequent verification are pending.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
