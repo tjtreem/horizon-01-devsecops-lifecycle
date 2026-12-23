@@ -109,3 +109,39 @@ jobs:
           scanners: vuln
           severity: CRITICAL,HIGH
           exit-code: '1'
+
+      - name: Authenticate to Docker Hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login \
+            --username "$DOCKERHUB_USERNAME" \
+            --password-stdin
+
+      - name: Tag verified container images
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+        run: |
+          docker tag horizon-01-chirpy:ci \
+            "$DOCKERHUB_USERNAME/horizon-01-chirpy:$GITHUB_SHA"
+
+          docker tag horizon-01-migrations:ci \
+            "$DOCKERHUB_USERNAME/horizon-01-migrations:$GITHUB_SHA"
+
+      - name: Publish verified container images
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+        run: |
+          CHIRPY_IMAGE="$DOCKERHUB_USERNAME/horizon-01-chirpy:$GITHUB_SHA"
+          GOOSE_IMAGE="$DOCKERHUB_USERNAME/horizon-01-migrations:$GITHUB_SHA"
+
+          docker push "$CHIRPY_IMAGE"
+          docker push "$GOOSE_IMAGE"
+
+          echo "Published image references:"
+          docker image inspect --format '{{json .RepoDigests}}' "$CHIRPY_IMAGE"
+          docker image inspect --format '{{json .RepoDigests}}' "$GOOSE_IMAGE"
