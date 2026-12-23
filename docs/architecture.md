@@ -220,6 +220,20 @@ configuration files or execution logs.
 
 The scanning action is pinned to a verified commit SHA.
 
+### Container Image Vulnerability Scanning
+
+Trivy scans both the Chirpy application image and the
+Goose migration image in GitHub Actions before publication.
+
+Critical vulnerabilities block publication. High vulnerabilities
+block publication unless explicitly accepted and documented.
+Medium, low and unknown severity findings are reported.
+
+Scanner execution failures block publication.
+
+Only images that satisfy the scanning policy are eligible
+for publication to Docker Hub.
+
 ## 5. Operations
 
 ### Observability
