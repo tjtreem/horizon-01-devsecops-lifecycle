@@ -10,6 +10,7 @@
   vars:
     project_dir: "{{ playbook_dir }}/.."
     healthy_state_file: "{{ playbook_dir }}/.last-healthy.yaml"
+    deployment_health_url: "http://localhost:8080/api/healthz"
 
   environment:
     CHIRPY_IMAGE: "{{ chirpy_image }}"
@@ -51,7 +52,7 @@
 
         - name: Verify Chirpy application health
           ansible.builtin.uri:
-            url: http://localhost:8080/api/healthz
+            url: "{{ deployment_health_url }}"
             method: GET
             status_code: 200
           register: health_result

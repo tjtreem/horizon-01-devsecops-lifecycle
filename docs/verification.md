@@ -626,13 +626,107 @@ can be communicated without continuous manual monitoring.
 
 No additional notification infrastructure was required.
 
+### Hosted Workflow Status Display Incident
+
+**Date:** December 23, 2026
+
+GitHub Actions run #21 appeared to stall during the
+Chirpy container image build in the web interface.
+
+Independent inspection confirmed that the workflow had
+already completed successfully in 3 minutes, 59 seconds.
+
+All verification and publication steps passed.
+
+The apparent stall was consistent with stale workflow
+status information. The underlying cause was not confirmed.
+
+No workflow restart, source modification or infrastructure
+remediation was required.
+
+### Controlled Rollback Verification
+
+**Date:** December 23, 2026
+
+A second release published by GitHub Actions run #21 was
+selected for a controlled deployment failure demonstration.
+
+The deployment health-check URL was temporarily overridden
+to reference a nonexistent endpoint. This induced an HTTP 404
+response without modifying the application or container images.
+
+The following outcomes were verified:
+
+- Candidate image retrieval and deployment completed.
+- Post-deployment health verification failed after retries.
+- Ansible automatically initiated rollback.
+- The previous healthy Chirpy image digest was restored.
+- Application health returned HTTP 200.
+- PostgreSQL remained healthy without container recreation.
+- The last known healthy release record remained unchanged.
+- Ansible reported the attempted deployment as failed despite
+  successful recovery.
+- No manual recovery intervention was required.
+
+The authorized release manifest was subsequently restored to
+match the running healthy release.
+
+**Result:** PASS
+
+Automatic rollback and recovery verification were successfully
+demonstrated under controlled post-deployment health-check
+failure conditions.
+
 ## 4. Operational Verification
 
-Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.
+**Final assessment:** December 23, 2026
+
+| Capability | Result |
+|---|---|
+| Automated CI and application testing | Passed |
+| Automated secret detection | Passed |
+| Dependency vulnerability detection | Passed |
+| Static analysis and quality gate enforcement | Passed |
+| Container vulnerability scanning | Passed |
+| Container vulnerability remediation | Passed |
+| Versioned artifact publication | Passed |
+| Automated production deployment | Passed |
+| Application health verification | Passed |
+| Controlled failure and automatic rollback | Passed |
+| Independent recovery verification | Passed |
+| Dependency and container maintenance | Passed |
+| Pipeline failure notification | Passed |
+
+Controlled local scanner tests verified blocking behavior.
+Hosted failure propagation was independently demonstrated
+for SonarQube and Trivy.
+
+Monitoring, centralized logging, alerting, database backup
+and restoration remain deferred.
+
+All implemented Horizon 01 engineering objectives have
+been successfully demonstrated.
 
 ## 5. Engineering Measurements
 
-Delivery performance, service reliability, resource consumption and recovery measurements will be recorded using observed results.
+| Measurement | Observed Result |
+|---|---|
+| Initial CI workflow duration | 32 seconds |
+| Successful security remediation workflow | 3m 20s |
+| Successful artifact publication workflow | 3m 59s |
+| Initial high and critical container findings | 62 |
+| Blocking findings after remediation | 0 |
+| Blocking finding reduction | 100% |
+| Vulnerability suppressions introduced | 0 |
+| Database migrations verified | 5 |
+| Controlled rollback demonstrations | 1 successful |
+| Post-recovery application health | HTTP 200 |
+
+These measurements represent observed engineering results,
+not formal service-level objectives or performance guarantees.
+
+Formal reliability, resource utilization and recovery time
+measurements are deferred to subsequent Horizon projects.
 
 ## 6. Reference
 

@@ -2,21 +2,19 @@
 
 ## Project Overview
 
-Horizon 01 demonstrates the complete DevSecOps lifecycle using an existing Go REST API and established industry technologies.
+Horizon 01 demonstrates an end-to-end DevSecOps delivery pipeline using an existing Go REST API and established industry technologies.
 
-The project covers automated software integration, testing, security, artifact creation, deployment, observability, maintenance and failure recovery.
+The project integrates automated testing, security analysis, container artifact creation, registry publication, production deployment, health verification and automatic failure recovery.
 
 ## Engineering Objectives
 
-- Implement an automated CI/CD pipeline with integrated security.
-- Build immutable, verifiable container artifacts.
-- Automate staging deployments and explicitly authorize production releases.
-- Implement declarative, pull-based deployment automation.
-- Demonstrate automated failure detection and rollback.
-- Establish monitoring, structured logging and alerting.
-- Demonstrate database backup and recovery.
-- Measure software delivery performance and service reliability.
-- Demonstrate operational maintenance and continuous improvement.
+- Implement an automated CI/CD pipeline with integrated security gates.
+- Automate secret detection, dependency vulnerability scanning and static code analysis.
+- Build and scan hardened, non-root container images.
+- Publish verified, versioned container artifacts.
+- Deploy explicitly authorized releases using immutable image digests.
+- Automate database migrations and application deployment.
+- Demonstrate automated failure detection, rollback and recovery verification.
 
 ## Guiding Principles
 
@@ -31,17 +29,29 @@ Established technologies are preferred over custom implementations. Engineering 
 | Application | Go |
 | Version Control | Git, GitHub |
 | CI/CD | GitHub Actions |
-| Containerization | Docker, Docker Compose |
+| Containerization | Docker, Docker Compose, Distroless |
 | Artifact Registry | Docker Hub |
-| Deployment Automation | Ansible, systemd |
+| Deployment Automation | Ansible |
 | Database | PostgreSQL, Goose |
-| Observability | Prometheus, Grafana, Alertmanager, cAdvisor |
-| Logging | Structured application logs, Docker, journald |
-| Security | SonarQube Cloud, CodeQL, GitHub security capabilities, Dependabot, Govulncheck, Trivy |
-| Supply Chain Security | Sigstore Cosign, SBOMs, GitHub Artifact Attestations |
-| Testing | Go testing, Ansible Lint, Grafana k6 |
+| Secret Detection | Gitleaks |
+| Dependency Security | Govulncheck |
+| Static Analysis | SonarQube Cloud |
+| Container Security | Trivy |
+| Testing and Verification | Go testing, HTTP health checks, Ansible |
 
-Technology selections remain subject to feasibility verification.
+## Engineering Results
+
+- Successfully implemented and verified automated CI/CD security gates.
+- Remediated 62 high and critical container vulnerability findings without scanner suppressions.
+- Published both application and database migration images to Docker Hub.
+- Successfully deployed an authorized release into a simulated production environment.
+- Demonstrated automatic rollback following a controlled post-deployment health-check failure.
+- Independently verified application recovery, restored image identity and preservation of deployment state.
+
+## Published Container Artifacts
+
+- [Chirpy application](https://hub.docker.com/r/tjtreem/horizon-01-chirpy)
+- [Goose database migrations](https://hub.docker.com/r/tjtreem/horizon-01-migrations)
 
 ## Industry Alignment
 
@@ -54,26 +64,42 @@ These references guide engineering decisions without implying formal compliance 
 | Document | Description |
 |---|---|
 | [Architecture](docs/architecture.md) | Requirements, design and architectural decisions |
-| [Verification](docs/verification.md) | Feasibility findings and test results |
-| [Operations](docs/operations.md) | Deployment, monitoring, maintenance and recovery |
+| [Verification](docs/verification.md) | Feasibility findings, security remediation and verification results |
+| [Operations](docs/operations.md) | Deployment and recovery procedures |
 
 ## Project Status
 
-- [ ] Stage 1 — Architecture and feasibility
-- [ ] Stage 2 — Implementation and verification
-- [ ] Operational demonstration and publication
+- [x] Stage 1 — Architecture and feasibility
+- [x] Stage 2 — Implementation and verification
+- [x] Production deployment demonstration
+- [x] Controlled failure and automatic rollback demonstration
+- [x] Final documentation and repository publication
 
 ## Scope and Limitations
 
-The project operates locally on a single host with logically isolated staging and simulated production environments.
+The project operates locally on a single host using a simulated production environment.
 
-It demonstrates professional engineering practices without claiming enterprise-scale availability, scalability or disaster resilience.
+Production releases are explicitly authorized and deployed through Ansible. Automated rollback restores the previous healthy application image without reversing database migrations.
+
+The rollback demonstration uses a deliberately induced health-check failure rather than an application defect.
+
+The project demonstrates professional engineering practices without claiming enterprise-scale availability, scalability or disaster resilience.
+
+## Future Development
+
+Subsequent Horizon projects will build upon this delivery pipeline.
+
+Horizon 02 will focus on monitoring, observability, structured logging, alerting and operational incident response.
+
+Additional capabilities, including automated staging promotion, scheduled deployment reconciliation, advanced supply chain security and database backup and recovery, remain future development objectives.
+
+The original comprehensive architecture is preserved in the `reference/comprehensive-architecture` branch.
 
 ## Application Attribution and Licensing
 
 Chirpy was authored by Timothy Treem as part of the Boot.dev backend development curriculum, with assistance from its instructional AI.
 
-Applicable third-party licenses and notices will be preserved. Project licensing will be established before application distribution.
+Applicable third-party licensing and notice requirements remain in effect.
 
 ## Author
 
