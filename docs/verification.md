@@ -383,6 +383,143 @@ Chirpy did not satisfy the vulnerability acceptance policy.
 
 Remediation and subsequent verification are pending.
 
+#### Remediation Attempt 1 — Debian Runtime Upgrade
+
+- Changed the Chirpy runtime base from debian:bookworm-slim
+  to debian:trixie-slim.
+- Container build completed successfully in 28.8 seconds.
+- Local OS vulnerability scan used Trivy 0.70.0.
+- Critical findings decreased from 1 to 0.
+- High findings increased from 11 to 52.
+- The candidate image did not satisfy the security policy.
+
+The runtime upgrade was insufficient to resolve the
+blocking vulnerability findings.
+
+#### Remediation Attempt 2 — Distroless Runtime
+
+- Replaced Debian Slim with distroless/base-debian12:nonroot.
+- Preserved dynamic linking and nonroot execution.
+- Container build and application health check passed.
+- Trivy detected seven operating system packages.
+- Blocking OS findings decreased to three high and zero critical.
+- Two findings have available fixes; one has no listed fix.
+
+The minimal runtime reduced blocking OS findings by 75%
+compared with the original Bookworm image but did not
+satisfy the security policy.
+
+#### Remediation Attempt 3 — Static Compilation
+
+- Disabled CGO during Chirpy compilation.
+- Replaced the runtime with distroless/static-debian12:nonroot.
+- Container build and application health check passed.
+- Preserved nonroot execution and runtime security controls.
+- Trivy detected five operating system packages.
+- Zero high or critical OS vulnerability findings.
+- Persistent Trivy database cache successfully reused.
+
+The candidate satisfied the OS vulnerability acceptance
+policy without vulnerability suppressions or exceptions.
+
+Database-backed functionality and Go dependency
+vulnerability remediation remain pending.
+
+#### Remediation Attempt 4 — Go Dependency Upgrade
+
+- Upgraded golang.org/x/crypto from v0.41.0 to v0.55.0.
+- Preserved unrelated dependency declarations.
+- Uncached unit tests passed.
+- Container image rebuilt successfully.
+- Complete Trivy vulnerability scan passed:
+  - Operating system: zero high or critical findings.
+  - Go binary: zero high or critical findings.
+- Application health endpoint returned HTTP 200.
+- Database-backed chirp retrieval returned HTTP 200.
+
+All 22 original blocking vulnerability findings were
+eliminated without suppressions, policy exceptions,
+or application source code modifications.
+
+Chirpy satisfies the container vulnerability acceptance
+policy locally. Hosted CI verification remains pending.
+
+#### Goose — Initial Vulnerability Baseline
+
+- Local Trivy scan identified 40 blocking findings.
+- Operating system: 11 high and one critical.
+- Go binary: 25 high and three critical.
+- Runtime contains 88 operating system packages.
+- Six Go dependencies contain blocking vulnerabilities.
+
+Remediation will prioritize a supported upstream Goose
+release and the minimal runtime strategy successfully
+verified with Chirpy.
+
+#### Goose — Remediation Attempt 1
+
+- Upgraded Goose from v3.24.3 to v3.30.2.
+- Disabled CGO during compilation.
+- Adopted distroless/static-debian12:nonroot.
+- Container build completed successfully.
+- PostgreSQL connectivity and migration status verified.
+- All five existing migration timestamps preserved.
+- Operating system packages reduced from 88 to five.
+- Zero high or critical OS vulnerability findings.
+- Go binary findings reduced from 28 to one high.
+- Total blocking findings reduced from 40 to one.
+
+The remediation eliminated 97.5% of blocking findings
+without suppressions or security policy exceptions.
+
+Remaining vulnerability:
+- CVE-2026-97044
+- Module: golang.org/x/net
+- Installed: v0.62.0
+- Fixed: v0.64.0
+
+The candidate does not yet satisfy the security policy.
+
+#### Goose — Remediation Attempt 2
+
+- Retained upstream Goose release v3.30.2.
+- Modified the builder stage to compile from upstream source.
+- Upgraded golang.org/x/net from v0.62.0 to v0.64.0.
+- Preserved static compilation and the nonroot runtime.
+- Container build completed successfully.
+- Complete Trivy vulnerability scan passed:
+  - Operating system: zero high or critical findings.
+  - Go binary: zero high or critical findings.
+- PostgreSQL connectivity and migration status verified.
+- All five existing migrations remain applied.
+
+All 40 original blocking findings were eliminated
+without vulnerability suppressions or policy exceptions.
+
+#### Combined Remediation Results
+
+| Image | Initial Findings | Final Findings |
+|---|---:|---:|
+| Chirpy | 22 | 0 |
+| Goose | 40 | 0 |
+| Total | 62 | 0 |
+
+Both custom container images satisfy the high and critical
+vulnerability acceptance policy locally.
+
+Hosted CI verification remains pending.
+
+#### Failure Notification
+
+GitHub Actions automatically delivered email notifications
+for both failed workflow executions.
+
+The notifications were received while the operator was away
+from the workstation, demonstrating that pipeline failures
+can be communicated without continuous manual monitoring.
+
+No additional notification infrastructure was required.
+
 ## 4. Operational Verification
 
 Deployment, monitoring, rollback, maintenance and database recovery results will be recorded during operational demonstrations.

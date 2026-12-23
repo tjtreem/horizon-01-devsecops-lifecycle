@@ -1,16 +1,21 @@
 FROM golang:1.27.5 AS builder
 
-RUN go install github.com/pressly/goose/v3/cmd/goose@v3.24.3
+WORKDIR /src
 
-FROM debian:bookworm-slim
+RUN git clone --depth 1 --branch v3.30.2 \
+    https://github.com/pressly/goose.git .
+
+RUN go get golang.org/x/net@v0.64.0
+
+RUN CGO_ENABLED=0 go build -o /go/bin/goose ./cmd/goose
+
+FROM gcr.io/distroless/static-debian12:nonroot
+
 WORKDIR /migrations
-
-RUN groupadd --gid 10002 goose && \
-    useradd --uid 10002 --gid goose --no-create-home \
-    --shell /usr/sbin/nologin goose
 
 COPY --from=builder /go/bin/goose /usr/local/bin/goose
 COPY sql/schema/ ./
 
-USER goose:goose
+USER 65532:65532
+
 ENTRYPOINT ["goose"]
