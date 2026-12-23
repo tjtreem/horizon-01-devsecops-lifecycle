@@ -1,0 +1,5 @@
+release_commit: "86905f1a05f6f2b1eb2f6159202cc6f21b9a0325"
+
+chirpy_image: "tjtreem/horizon-01-chirpy@sha256:a69b7124ff885af85f4588d172f6c2b8bdc04301f35b95a052e3fafaebb6354f"
+
+goose_image: "tjtreem/horizon-01-migrations@sha256:29cf8e794159dcf50833a2f1558b044ff6a0db0231a08822bffccf54e5e99347"

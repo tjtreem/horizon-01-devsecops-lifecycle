@@ -1,0 +1,101 @@
+---
+- name: Deploy Horizon 01
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - release.yaml
+
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+    healthy_state_file: "{{ playbook_dir }}/.last-healthy.yaml"
+
+  environment:
+    CHIRPY_IMAGE: "{{ chirpy_image }}"
+    GOOSE_IMAGE: "{{ goose_image }}"
+
+  tasks:
+    - name: Check for previous healthy release
+      ansible.builtin.stat:
+        path: "{{ healthy_state_file }}"
+      register: healthy_state
+
+    - name: Load previous healthy release
+      ansible.builtin.include_vars:
+        file: "{{ healthy_state_file }}"
+        name: previous_release
+      when: healthy_state.stat.exists
+
+    - name: Execute authorized deployment
+      block:
+        - name: Pull authorized container images
+          ansible.builtin.command:
+            cmd: docker compose pull chirpy migrations
+            chdir: "{{ project_dir }}"
+
+        - name: Ensure PostgreSQL is healthy
+          ansible.builtin.command:
+            cmd: docker compose up -d --wait postgres
+            chdir: "{{ project_dir }}"
+
+        - name: Apply database migrations
+          ansible.builtin.command:
+            cmd: docker compose run --rm migrations
+            chdir: "{{ project_dir }}"
+
+        - name: Deploy authorized Chirpy release
+          ansible.builtin.command:
+            cmd: docker compose up -d --no-deps chirpy
+            chdir: "{{ project_dir }}"
+
+        - name: Verify Chirpy application health
+          ansible.builtin.uri:
+            url: http://localhost:8080/api/healthz
+            method: GET
+            status_code: 200
+          register: health_result
+          until: health_result.status | default(0) == 200
+          retries: 5
+          delay: 3
+
+        - name: Record last known healthy release
+          ansible.builtin.copy:
+            dest: "{{ healthy_state_file }}"
+            content: |
+              release_commit: "{{ release_commit }}"
+              chirpy_image: "{{ chirpy_image }}"
+              goose_image: "{{ goose_image }}"
+            mode: '0600'
+
+      rescue:
+        - name: Report failed deployment task
+          ansible.builtin.debug:
+            msg: "Deployment failed at: {{ ansible_failed_task.name }}"
+
+        - name: Stop recovery when no previous healthy release exists
+          ansible.builtin.fail:
+            msg: "Deployment failed. No previous healthy release is available for rollback."
+          when: previous_release is not defined
+
+        - name: Restore previous healthy Chirpy release
+          ansible.builtin.command:
+            cmd: docker compose up -d --no-deps chirpy
+            chdir: "{{ project_dir }}"
+          environment:
+            CHIRPY_IMAGE: "{{ previous_release.chirpy_image }}"
+            GOOSE_IMAGE: "{{ previous_release.goose_image }}"
+
+        - name: Verify rollback health
+          ansible.builtin.uri:
+            url: http://localhost:8080/api/healthz
+            method: GET
+            status_code: 200
+          register: rollback_health
+          until: rollback_health.status | default(0) == 200
+          retries: 5
+          delay: 3
+
+        - name: Report failed deployment and successful recovery
+          ansible.builtin.fail:
+            msg: "Deployment failed. Previous healthy release {{ previous_release.release_commit }} restored and verified."
