@@ -105,6 +105,32 @@ workflow implementation and verification.
 Container builds, automated security gates and artifact
 publication will be introduced incrementally.
 
+### Container Image Publishing
+
+Docker Hub serves as the container image registry.
+
+- Publish both Chirpy and Goose container images.
+- Publish only after all preceding CI verification and
+  security gates pass.
+- Publish only on pushes to the main branch.
+- Pull requests and scheduled scans do not publish images.
+- Tag both images using the full Git commit SHA.
+- Publish the verified images without rebuilding them.
+- Record the published image digests for deployment.
+
+Registry authentication uses a dedicated Docker Hub access
+token with read and write permissions, without delete
+permission.
+
+GitHub Actions configuration:
+
+- DOCKERHUB_USERNAME: repository variable.
+- DOCKERHUB_TOKEN: repository secret.
+
+Registry authentication occurs only when publishing is
+authorized. Credentials must not appear in source control
+or workflow logs.
+
 ## 4. Security
 
 Security controls are integrated throughout the delivery lifecycle.
