@@ -63,3 +63,49 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: Build Chirpy container image
+        run: docker build -t horizon-01-chirpy:ci .
+
+      - name: Build Goose migration image
+        run: docker build -f Dockerfile.migrations -t horizon-01-migrations:ci .
+
+      - name: Report Chirpy lower-severity vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: horizon-01-chirpy:ci
+          format: table
+          scanners: vuln
+          severity: MEDIUM,LOW,UNKNOWN
+          exit-code: '0'
+
+      - name: Report Goose lower-severity vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: horizon-01-migrations:ci
+          format: table
+          scanners: vuln
+          severity: MEDIUM,LOW,UNKNOWN
+          exit-code: '0'
+
+      - name: Scan Chirpy container image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: horizon-01-chirpy:ci
+          format: table
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+
+      - name: Scan Goose migration image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: horizon-01-migrations:ci
+          format: table
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          exit-code: '1'
