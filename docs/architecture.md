@@ -131,6 +131,37 @@ Registry authentication occurs only when publishing is
 authorized. Credentials must not appear in source control
 or workflow logs.
 
+### Initial Production Deployment
+
+Production deployment requires explicit operator authorization
+through manual invocation of the Ansible playbook.
+
+A version-controlled release manifest identifies the authorized
+Chirpy and Goose images using their Docker Hub digests.
+
+Ansible orchestrates deployment through Docker Compose:
+
+1. Record the previous healthy release, if available.
+2. Pull the authorized container images.
+3. Verify PostgreSQL readiness.
+4. Execute database migrations.
+5. Deploy Chirpy.
+6. Verify application health.
+
+Deployment failure triggers rollback to the previous healthy
+application release when available. Recovery must be verified,
+and the original deployment failure must be reported.
+
+Database storage is preserved. Automatic database restoration
+and migration reversal are excluded. Migrations must remain
+compatible with application rollback.
+
+If no previous healthy release exists, report the deployment
+failure without claiming successful recovery.
+
+Scheduled reconciliation is deferred beyond this initial
+deployment demonstration.
+
 ## 4. Security
 
 Security controls are integrated throughout the delivery lifecycle.
