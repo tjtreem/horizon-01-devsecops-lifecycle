@@ -5,9 +5,8 @@ WORKDIR /src
 RUN git clone --depth 1 --branch v3.30.2 \
     https://github.com/pressly/goose.git .
 
-RUN go get golang.org/x/net@v0.64.0
-
-RUN CGO_ENABLED=0 go build -o /go/bin/goose ./cmd/goose
+COPY goose/go.mod goose/go.sum ./
+RUN CGO_ENABLED=0 go build -mod=readonly -o /go/bin/goose ./cmd/goose
 
 FROM gcr.io/distroless/static-debian12:nonroot
 

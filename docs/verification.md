@@ -509,6 +509,50 @@ vulnerability acceptance policy locally.
 
 Hosted CI verification remains pending.
 
+#### Hosted CI — SonarQube Quality Gate Failure
+
+- Commit: 96e1c78
+- Date: December 23, 2026
+- Static analysis completed successfully.
+- SonarQube quality gate failed with exit code 3.
+- Finding: unpredictable dependency versions.
+- Severity: Medium (Security).
+- Location: app/Dockerfile.migrations, line 8.
+- Cause: dependency resolution through go get during
+  the container build.
+- Subsequent container build and scanning steps were skipped.
+
+This failure demonstrates that the SonarQube quality
+gate correctly prevents pipeline progression when its
+acceptance criteria are not satisfied.
+
+Proposed remediation: preserve the updated Goose dependency
+manifests in version control and enforce them during compilation.
+
+No quality gate criteria will be weakened or bypassed.
+
+#### SonarQube Quality Gate — Remediation
+
+- Retrieved upstream Goose v3.30.2 in an isolated workspace.
+- Resolved the required dependency upgrade outside the
+  container build.
+- Dependency changes:
+  - golang.org/x/net: v0.62.0 to v0.64.0.
+  - golang.org/x/crypto: v0.58.0 to v0.60.0.
+- Preserved the reviewed go.mod and go.sum files in app/goose/.
+- Removed go get from the migration Dockerfile.
+- Enforced read-only module resolution using -mod=readonly.
+- Container build completed successfully.
+- Trivy reported zero high or critical findings in both
+  the operating system and Go binary.
+- PostgreSQL connectivity verified.
+- All five existing migrations remain applied.
+
+No vulnerability suppressions or quality gate exceptions
+were introduced.
+
+Hosted SonarQube verification remains pending.
+
 #### Failure Notification
 
 GitHub Actions automatically delivered email notifications
